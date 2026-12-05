@@ -1,0 +1,14 @@
+---
+import { translations, type Locale } from '../i18n/translations';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = translations[lang];
+---
+
+<footer class="resume__footer">
+  <p>{t.footer.copyright}</p>
+</footer>

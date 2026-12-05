@@ -1,0 +1,36 @@
+---
+import type { Locale } from '../i18n/translations';
+import Layout from '../layouts/Layout.astro';
+import AboutSection from './AboutSection.astro';
+import AiProficiencySection from './AiProficiencySection.astro';
+import EducationSection from './EducationSection.astro';
+import Footer from './Footer.astro';
+import Header from './Header.astro';
+import Lightbox from './Lightbox.astro';
+import ProjectsSection from './ProjectsSection.astro';
+import SkillsSection from './SkillsSection.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+---
+
+<Layout lang={lang}>
+  <main class="resume">
+    <Header lang={lang} />
+    <hr class="resume__divider" />
+    <AboutSection lang={lang} />
+    <hr class="resume__divider" />
+    <SkillsSection lang={lang} />
+    <hr class="resume__divider" />
+    <ProjectsSection lang={lang} />
+    <hr class="resume__divider" />
+    <AiProficiencySection lang={lang} />
+    <hr class="resume__divider" />
+    <EducationSection lang={lang} />
+  </main>
+  <Footer lang={lang} />
+  <Lightbox lang={lang} />
+</Layout>

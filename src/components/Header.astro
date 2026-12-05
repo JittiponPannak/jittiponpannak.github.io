@@ -1,0 +1,73 @@
+---
+import { AVATAR_PATH, BIRTH_DATE } from '../data/profile';
+import { translations, type Locale } from '../i18n/translations';
+import { withBase } from '../utils/url';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = translations[lang];
+
+function calculateAge(dob: string): number {
+  const [birthYear, birthMonth, birthDay] = dob.split('-').map(Number);
+  const now = new Date();
+  let age = now.getFullYear() - birthYear;
+  const hasHadBirthday =
+    now.getMonth() + 1 > birthMonth ||
+    (now.getMonth() + 1 === birthMonth && now.getDate() >= birthDay);
+  if (!hasHadBirthday) {
+    age -= 1;
+  }
+  return age;
+}
+
+const initialAgeText = t.header.ageTemplate.replace('{age}', String(calculateAge(BIRTH_DATE)));
+---
+
+<header class="resume__header">
+  <img
+    class="resume__avatar"
+    src={withBase(AVATAR_PATH)}
+    alt={t.a11y.avatarAlt}
+  />
+  <div class="resume__intro">
+    <h1 class="resume__name">{t.header.name}</h1>
+    <p class="resume__title">{t.header.title}</p>
+    <p
+      class="resume__sub"
+      id="user-age"
+      data-dob={BIRTH_DATE}
+      data-age-template={t.header.ageTemplate}
+    >
+      {initialAgeText}
+    </p>
+    <p class="resume__sub">{t.header.sub}</p>
+  </div>
+  <LanguageSwitcher lang={lang} />
+</header>
+
+<script>
+  function syncAge() {
+    const ageEl = document.getElementById('user-age');
+    if (!ageEl || !ageEl.dataset.dob || !ageEl.dataset.ageTemplate) return;
+
+    const [birthYear, birthMonth, birthDay] = ageEl.dataset.dob.split('-').map(Number);
+    if (!birthYear || !birthMonth || !birthDay) return;
+
+    const now = new Date();
+    let age = now.getFullYear() - birthYear;
+    const hasHadBirthday =
+      now.getMonth() + 1 > birthMonth ||
+      (now.getMonth() + 1 === birthMonth && now.getDate() >= birthDay);
+    if (!hasHadBirthday) {
+      age -= 1;
+    }
+
+    ageEl.textContent = ageEl.dataset.ageTemplate.replace('{age}', String(age));
+  }
+
+  syncAge();
+</script>

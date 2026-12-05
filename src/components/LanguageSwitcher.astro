@@ -1,0 +1,31 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { SUPPORTED_LOCALES, translations, type Locale } from '../i18n/translations';
+
+interface Props {
+  lang: Locale;
+  path?: string;
+}
+
+const { lang, path = '' } = Astro.props;
+const t = translations[lang];
+---
+
+<div class="lang-switch" role="group" aria-label={t.a11y.languageSwitcher}>
+  {
+    SUPPORTED_LOCALES.map((code) => {
+      const entry = translations[code].locale;
+      const isActive = code === lang;
+      return (
+        <a
+          href={getRelativeLocaleUrl(code, path)}
+          hreflang={code}
+          aria-current={isActive ? 'page' : undefined}
+          class:list={['lang-switch__btn', { 'is-active': isActive }]}
+        >
+          {entry.label}
+        </a>
+      );
+    })
+  }
+</div>

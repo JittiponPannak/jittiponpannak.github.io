@@ -1,0 +1,28 @@
+---
+import { SKILLS } from '../data/profile';
+import { translations, type Locale } from '../i18n/translations';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = translations[lang];
+---
+
+<section class="resume__section">
+  <h2 class="resume__section-title">{t.section.skills}</h2>
+  <ul class="resume__skills">
+    {
+      SKILLS.map((skill) => (
+        <li class="resume__skill-item">
+          <span class="resume__skill-dot" />
+          <div>
+            <strong>{skill.title}</strong>
+            <span>{t.skill[skill.id]}</span>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>

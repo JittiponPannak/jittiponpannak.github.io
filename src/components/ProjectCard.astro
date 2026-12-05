@@ -1,0 +1,147 @@
+---
+import type { ProjectEntry } from '../data/profile';
+import { translations, type Locale } from '../i18n/translations';
+import { withBase } from '../utils/url';
+import GitHubIcon from './GitHubIcon.astro';
+
+interface Props {
+  lang: Locale;
+  project: ProjectEntry;
+}
+
+const { lang, project } = Astro.props;
+const t = translations[lang];
+const copy = t.projects[project.id];
+const primaryImage = project.images[0];
+const primaryImageCopy = copy.images[primaryImage.key];
+const githubAriaLabel = t.a11y.githubLinkLabel.replace('{project}', project.title);
+const switcherAriaLabel = t.a11y.switcherLabel.replace('{project}', project.title);
+---
+
+<article class="project-card" data-lang={project.lang}>
+  {
+    project.mediaType === 'dual-portrait' && (
+      <div class="project-card__media project-card__media--portrait project-card__media--dual" data-gallery={project.id}>
+        {project.images.map((image) => {
+          const imgCopy = copy.images[image.key];
+          const src = withBase(image.src);
+          return (
+            <img
+              class="project-card__img project-card__img--portrait"
+              src={src}
+              alt={imgCopy.alt}
+              data-lightbox-src={src}
+              data-lightbox-caption={imgCopy.caption}
+            />
+          );
+        })}
+      </div>
+    )
+  }
+
+  {
+    project.mediaType === 'contain' && (
+      <div class="project-card__media project-card__media--contain">
+        <img
+          class="project-card__img project-card__img--contain"
+          src={withBase(primaryImage.src)}
+          alt={primaryImageCopy.alt}
+          data-lightbox-src={withBase(primaryImage.src)}
+          data-lightbox-caption={primaryImageCopy.caption}
+        />
+      </div>
+    )
+  }
+
+  {
+    project.mediaType === 'switchable' && (
+      <div class="project-card__media" data-gallery={project.id}>
+        <img
+          class="project-card__img"
+          src={withBase(primaryImage.src)}
+          alt={primaryImageCopy.alt}
+          data-lightbox-src={withBase(primaryImage.src)}
+          data-lightbox-caption={primaryImageCopy.caption}
+        />
+        <div class="project-card__switcher" role="group" aria-label={switcherAriaLabel}>
+          {project.images.map((image, index) => {
+            const imgCopy = copy.images[image.key];
+            const src = withBase(image.src);
+            return (
+              <button
+                type="button"
+                class:list={['project-card__switch-btn', { 'is-active': index === 0 }]}
+                data-src={src}
+                data-alt={imgCopy.alt}
+                data-caption={imgCopy.caption}
+              >
+                {imgCopy.buttonLabel}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    )
+  }
+
+  <div class="project-card__content">
+    <div class="project-card__header">
+      <div class="project-card__title-group">
+        {
+          project.icons.map((icon) => (
+            <img class="project-card__icon" src={withBase(icon.src)} alt={icon.alt} />
+          ))
+        }
+        <h3 class="project-card__title">{project.title}</h3>
+      </div>
+      <a
+        class="project-card__link"
+        href={project.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={githubAriaLabel}
+      >
+        <GitHubIcon />
+        <span>GitHub ↗</span>
+      </a>
+    </div>
+    <p class="project-card__desc">{copy.desc}</p>
+    <div class="project-card__meta">
+      {
+        project.badges.map((badge) => (
+          <span class:list={['resume__badge', { 'resume__badge--outline': badge.outline }]}>
+            {badge.label}
+          </span>
+        ))
+      }
+    </div>
+  </div>
+</article>
+
+<script>
+  function setupProjectSwitchers() {
+    document.querySelectorAll<HTMLElement>('.project-card__media').forEach((media) => {
+      const img = media.querySelector<HTMLImageElement>('.project-card__img');
+      const buttons = media.querySelectorAll<HTMLButtonElement>('.project-card__switch-btn');
+      if (!img || buttons.length === 0) return;
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', (event) => {
+          event.stopPropagation();
+          const { src, alt, caption } = btn.dataset;
+          if (!src) return;
+
+          img.src = src;
+          if (alt) img.alt = alt;
+          img.dataset.lightboxSrc = src;
+          img.dataset.lightboxCaption = caption || alt || '';
+
+          buttons.forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+        });
+      });
+    });
+  }
+
+  setupProjectSwitchers();
+</script>

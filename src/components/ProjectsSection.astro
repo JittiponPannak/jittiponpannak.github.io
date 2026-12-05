@@ -1,0 +1,82 @@
+---
+import { PROJECT_FILTERS, PROJECTS, type ProjectFilterId } from '../data/profile';
+import { translations, type Locale } from '../i18n/translations';
+import ProjectCard from './ProjectCard.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = translations[lang];
+
+function getFilterCount(filterId: ProjectFilterId): number {
+  if (filterId === 'all') return PROJECTS.length;
+  return PROJECTS.filter((project) => project.lang === filterId).length;
+}
+---
+
+<section class="resume__section">
+  <div class="resume__section-aside">
+    <h2 class="resume__section-title">{t.section.projects}</h2>
+    <div class="project-filter" role="group" aria-label={t.a11y.projectFilterGroup}>
+      {
+        PROJECT_FILTERS.map((filter) => {
+          const isAll = filter.id === 'all';
+          const label = isAll ? t.filter.all : filter.label;
+          return (
+            <button
+              type="button"
+              class:list={['project-filter__btn', { 'is-active': isAll }]}
+              data-filter={filter.id}
+              aria-pressed={isAll ? 'true' : 'false'}
+            >
+              <span>{label}</span>
+              <span class="project-filter__count">{getFilterCount(filter.id)}</span>
+            </button>
+          );
+        })
+      }
+    </div>
+  </div>
+  <div class="resume__projects">
+    {PROJECTS.map((project) => <ProjectCard lang={lang} project={project} />)}
+  </div>
+</section>
+
+<script>
+  function setupProjectFilter() {
+    const filterButtons = document.querySelectorAll<HTMLButtonElement>('.project-filter__btn');
+    const projectCards = document.querySelectorAll<HTMLElement>('.resume__projects .project-card[data-lang]');
+    if (!filterButtons.length || !projectCards.length) return;
+
+    const getCardLangs = (card: HTMLElement) =>
+      (card.dataset.lang || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+
+    let activeFilter = 'all';
+
+    const applyFilter = (nextFilter: string) => {
+      activeFilter = nextFilter;
+      filterButtons.forEach((btn) => {
+        const isActive = (btn.dataset.filter || '').toLowerCase() === activeFilter;
+        btn.classList.toggle('is-active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
+      });
+      projectCards.forEach((card) => {
+        const matches = activeFilter === 'all' || getCardLangs(card).includes(activeFilter);
+        card.hidden = !matches;
+      });
+    };
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetFilter = (btn.dataset.filter || 'all').toLowerCase();
+        // Clicking the already-active language toggles back to All
+        const nextFilter = targetFilter === activeFilter && targetFilter !== 'all' ? 'all' : targetFilter;
+        applyFilter(nextFilter);
+      });
+    });
+  }
+
+  setupProjectFilter();
+</script>

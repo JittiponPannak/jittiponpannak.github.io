@@ -1,0 +1,33 @@
+---
+import { EDUCATION_STAGES } from '../data/profile';
+import { translations, type Locale } from '../i18n/translations';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = translations[lang];
+---
+
+<section class="resume__section">
+  <h2 class="resume__section-title">{t.section.education}</h2>
+  <ol class="education-list">
+    {
+      EDUCATION_STAGES.map((stage) => {
+        const entry = t.edu[stage.id];
+        return (
+          <li class:list={['education-item', { 'education-item--current': stage.isCurrent }]}>
+            <span class="education-item__stage">{entry.stage}</span>
+            <div class="education-item__body">
+              <strong class="education-item__school">{entry.school}</strong>
+              {stage.hasDetail && entry.detail && (
+                <span class="education-item__detail">{entry.detail}</span>
+              )}
+            </div>
+          </li>
+        );
+      })
+    }
+  </ol>
+</section>

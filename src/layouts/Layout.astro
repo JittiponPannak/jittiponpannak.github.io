@@ -1,0 +1,60 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import '../styles/global.css';
+import { AVATAR_PATH, SITE_URL } from '../data/profile';
+import { translations, type Locale } from '../i18n/translations';
+import { withBase } from '../utils/url';
+
+interface Props {
+  lang?: Locale;
+  title?: string;
+  description?: string;
+  path?: string;
+}
+
+const { lang = 'th', path = '' } = Astro.props;
+const meta = translations[lang].meta;
+const title = Astro.props.title ?? meta.title;
+const description = Astro.props.description ?? meta.description;
+
+const siteOrigin = Astro.site ?? SITE_URL;
+const thUrl = new URL(getRelativeLocaleUrl('th', path), siteOrigin).toString();
+const enUrl = new URL(getRelativeLocaleUrl('en', path), siteOrigin).toString();
+const canonicalUrl = lang === 'en' ? enUrl : thUrl;
+const ogImageUrl = new URL(withBase(AVATAR_PATH), siteOrigin).toString();
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="th" href={thUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={thUrl} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={lang === 'th' ? 'th_TH' : 'en_US'} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

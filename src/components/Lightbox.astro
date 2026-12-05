@@ -1,0 +1,79 @@
+---
+import { translations, type Locale } from '../i18n/translations';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = translations[lang];
+---
+
+<div
+  class="lightbox"
+  id="lightbox"
+  hidden
+  aria-hidden="true"
+  role="dialog"
+  aria-modal="true"
+  aria-label={t.a11y.lightboxDialog}
+>
+  <div class="lightbox__backdrop" data-lightbox-close></div>
+  <figure class="lightbox__dialog">
+    <button
+      type="button"
+      class="lightbox__close"
+      data-lightbox-close
+      aria-label={t.a11y.lightboxClose}
+    >
+      &times;
+    </button>
+    <img class="lightbox__img" id="lightbox-img" src="" alt="" />
+    <figcaption class="lightbox__caption" id="lightbox-caption"></figcaption>
+  </figure>
+</div>
+
+<script>
+  function setupLightbox() {
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    if (!lightbox || !lightboxImg || !lightboxCaption) return;
+
+    const openLightbox = (src: string, alt: string, caption: string) => {
+      lightboxImg.src = src;
+      lightboxImg.alt = alt;
+      lightboxCaption.textContent = caption;
+      lightbox.hidden = false;
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    };
+
+    const closeLightbox = () => {
+      lightbox.hidden = true;
+      lightbox.setAttribute('aria-hidden', 'true');
+      lightboxImg.src = '';
+      document.body.style.overflow = '';
+    };
+
+    document.querySelectorAll<HTMLImageElement>('[data-lightbox-src]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const src = el.dataset.lightboxSrc;
+        if (!src) return;
+        openLightbox(src, el.alt || '', el.dataset.lightboxCaption || '');
+      });
+    });
+
+    lightbox.querySelectorAll('[data-lightbox-close]').forEach((el) => {
+      el.addEventListener('click', closeLightbox);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !lightbox.hidden) {
+        closeLightbox();
+      }
+    });
+  }
+
+  setupLightbox();
+</script>

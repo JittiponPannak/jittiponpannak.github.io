@@ -1,0 +1,148 @@
+{
+  "locale": {
+    "code": "en",
+    "label": "EN"
+  },
+  "meta": {
+    "title": "Jittipon Pannak — Resume",
+    "description": "Resume of Jittipon Pannak, a 4th-year Digital Innovation Technology student at Rangsit University."
+  },
+  "a11y": {
+    "languageSwitcher": "Language switcher",
+    "avatarAlt": "Photo of Jittipon Pannak",
+    "projectFilterGroup": "Filter projects by programming language",
+    "githubLinkLabel": "View {project} source code on GitHub",
+    "switcherLabel": "Switch {project} preview screenshot",
+    "lightboxDialog": "Image preview",
+    "lightboxClose": "Close image preview"
+  },
+  "header": {
+    "name": "Jittipon Pannak",
+    "title": "จิตติภณ พานนาค",
+    "ageTemplate": "Age {age}",
+    "sub": "Computer Science · Rangsit University"
+  },
+  "section": {
+    "about": "About",
+    "skills": "Skills",
+    "projects": "Projects",
+    "ai": "AI Proficiency",
+    "education": "Education"
+  },
+  "about": {
+    "p1": {
+      "prefix": "I am ",
+      "strong": "Jittipon Pannak",
+      "suffix": ", a 4th-year Computer Science student at the College of Digital Innovation Technology, Rangsit University. I am passionate about software development across web, game development, and mobile applications."
+    },
+    "p2": {
+      "prefix": "In my free time, I study software architecture and design practical applications I genuinely want to use, leveraging AI to assist development alongside building game prototypes in ",
+      "linkText": "Godot Engine",
+      "suffix": "."
+    },
+    "p3": "I continue learning programming languages that interest me and practicing with AI agent tools such as ChatGPT, Claude, Gemini, and GitHub Copilot with balanced reliance. Even as vibe coding grows in popularity, strong fundamentals and hands-on coding remain essential for both software quality and token efficiency.",
+    "p4": "In English, I can communicate and collaborate confidently with international teams.",
+    "closing": "Thank you for taking the time to read and consider my resume."
+  },
+  "stack": {
+    "manual": "Written by Hand",
+    "ai": "Built with AI",
+    "colLang": "Language",
+    "colFw": "Framework"
+  },
+  "contact": {
+    "phone": "Phone",
+    "email": "Email"
+  },
+  "skill": {
+    "software": "Software design and implementation",
+    "mobile": "Mobile application development",
+    "web": "Web development with JavaScript, TypeScript & Next.js",
+    "lineoa": "Building and managing Line Official Accounts",
+    "iot": "Programming IoT devices with Arduino",
+    "blockchain": "Smart contract development on Blockchain"
+  },
+  "filter": {
+    "all": "All"
+  },
+  "projects": {
+    "vibepdf": {
+      "desc": "An Android utility app that quickly converts image sets into PDF and ZIP files. Supports direct share-intent imports from other apps, page reordering, document preview, and instant local saving.",
+      "images": {
+        "0": {
+          "alt": "VibeQuickPDF home screen (Standard Mode) on Android",
+          "caption": "VibeQuickPDF — Home Screen (Standard Mode)"
+        },
+        "1": {
+          "alt": "VibeQuickPDF home screen (Simple Mode) on Android",
+          "caption": "VibeQuickPDF — Home Screen (Simple Mode)"
+        }
+      }
+    },
+    "kaizervibe": {
+      "desc": "A desktop non-linear video editor (NLE) written in Rust featuring a GPU-accelerated UI, wgpu compositing, timeline management, effects, color grading, subtitles, and WASM plugins (KaizerVault is currently planned).",
+      "images": {
+        "main": {
+          "buttonLabel": "Main Window",
+          "alt": "KaizerVibe desktop video editor window",
+          "caption": "KaizerVibe — Desktop Video Editor Window"
+        },
+        "splash": {
+          "buttonLabel": "Splash",
+          "alt": "KaizerVibe splash artwork",
+          "caption": "KaizerVibe — Splash Artwork"
+        }
+      }
+    },
+    "docs4agent": {
+      "desc": "An offline desktop app and headless CLI built with Rust and GPUI that merges ordered docs and source code into a single .docx, .md, or .xml bundle. Supports drag-and-drop for files and .gitignore-aware folders, reordering, docmerge.json persistence, and word/token summaries — built to share clean project context with LLMs and AI agents.",
+      "images": {
+        "main": {
+          "alt": "docs-4-agent main application window",
+          "caption": "docs-4-agent — Document Bundler Window for AI Agents"
+        }
+      }
+    },
+    "colorlay": {
+      "desc": "A desktop application for creating Ken Burns video footage from still images, featuring layered color overlays (Colorlay), stacked effects, a multi-tone comparison preview matrix, and a GPU-accelerated render queue — built for production use during an internship.",
+      "images": {
+        "main": {
+          "buttonLabel": "Studio UI",
+          "alt": "Colorlay Studio main studio window",
+          "caption": "Colorlay Studio — Main Studio Window"
+        },
+        "diff": {
+          "buttonLabel": "Compare Matrix",
+          "alt": "Colorlay Studio color comparison matrix",
+          "caption": "Colorlay Studio — Color Comparison Matrix (Compare 5)"
+        }
+      }
+    }
+  },
+  "ai": {
+    "subtitle": "Applying AI agents in real-world software development",
+    "duration": "3 months",
+    "vibe": "Used to co-develop VibeQuickPDF",
+    "gemini": "Used to co-develop KaizerVibe, Colorlay Studio, and docs-4-agent",
+    "claude": "Used to co-develop KaizerVibe, and docs-4-agent"
+  },
+  "edu": {
+    "primary": {
+      "stage": "Primary",
+      "school": "Thanyawit School"
+    },
+    "secondary": {
+      "stage": "Secondary",
+      "school": "Pathumwilai School",
+      "detail": "MEP & ICEP Special Classroom Program"
+    },
+    "bachelor": {
+      "stage": "Bachelor's",
+      "school": "Rangsit University",
+      "detail": "Digital Innovation Technology"
+    }
+  },
+  "footer": {
+    "copyright": "© 2026 Jittipon Pannak. All rights reserved."
+  }
+}

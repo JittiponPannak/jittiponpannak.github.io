@@ -1,0 +1,39 @@
+---
+import { AI_MODELS } from '../data/profile';
+import { translations, type Locale } from '../i18n/translations';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = translations[lang];
+---
+
+<section class="resume__section">
+  <h2 class="resume__section-title">{t.section.ai}</h2>
+  <div class="resume__entries">
+    <div class="resume__entry">
+      <div class="resume__entry-left">
+        <strong>Gemini Pro</strong>
+        <span>{t.ai.subtitle}</span>
+      </div>
+      <div class="resume__entry-right">
+        <span class="resume__badge">{t.ai.duration}</span>
+      </div>
+    </div>
+    <ul class="resume__skills">
+      {
+        AI_MODELS.map((model) => (
+          <li class="resume__skill-item">
+            <span class="resume__skill-dot" />
+            <div>
+              <strong>{model.title}</strong>
+              <span>{t.ai[model.id]}</span>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

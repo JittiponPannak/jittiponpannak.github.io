@@ -1,0 +1,83 @@
+---
+import { CONTACT, GODOT_URL, TECH_STACKS } from '../data/profile';
+import { translations, type Locale } from '../i18n/translations';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = translations[lang];
+---
+
+<section class="resume__section">
+  <h2 class="resume__section-title">{t.section.about}</h2>
+  <div class="resume__about">
+    <p class="resume__body">
+      {t.about.p1.prefix}<strong>{t.about.p1.strong}</strong>{t.about.p1.suffix}
+    </p>
+
+    <p class="resume__body">
+      {t.about.p2.prefix}<a href={GODOT_URL} target="_blank" rel="noopener noreferrer">{t.about.p2.linkText}</a>{t.about.p2.suffix}
+    </p>
+
+    <div class="about-stacks">
+      {
+        TECH_STACKS.map((card) => (
+          <div class="about-stack-card">
+            <div class="about-stack-card__header">
+              <span
+                class:list={[
+                  'about-stack-card__dot',
+                  card.dotVariant === 'solid'
+                    ? 'about-stack-card__dot--solid'
+                    : 'about-stack-card__dot--ring',
+                ]}
+                aria-hidden="true"
+              />
+              <span class="about-stack-card__label">{t.stack[card.id]}</span>
+            </div>
+            <div class="about-stack-card__cols">
+              <span>{t.stack.colLang}</span>
+              <span></span>
+              <span>{t.stack.colFw}</span>
+            </div>
+            <div class="about-stack-card__rows">
+              {card.rows.map((row) => (
+                <div class="about-stack-row">
+                  <div class="about-stack-row__group">
+                    {row.langs.map((item) => (
+                      <span class="stack-chip stack-chip--lang">{item}</span>
+                    ))}
+                  </div>
+                  <span class="about-stack-row__arrow" aria-hidden="true">→</span>
+                  <div class="about-stack-row__group">
+                    {row.frameworks.map((fw) => (
+                      <span class="stack-chip stack-chip--fw">{fw}</span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <p class="resume__body">{t.about.p3}</p>
+    <p class="resume__body">{t.about.p4}</p>
+
+    <div class="about-contact">
+      <a class="about-contact__link" href={CONTACT.phone.href}>
+        <span class="about-contact__label">{t.contact.phone}</span>
+        <span>{CONTACT.phone.display}</span>
+      </a>
+      <a class="about-contact__link" href={CONTACT.email.href}>
+        <span class="about-contact__label">{t.contact.email}</span>
+        <span>{CONTACT.email.display}</span>
+      </a>
+    </div>
+
+    <p class="resume__body resume__body--closing">{t.about.closing}</p>
+  </div>
+</section>

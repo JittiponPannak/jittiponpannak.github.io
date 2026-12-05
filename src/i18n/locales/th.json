@@ -1,0 +1,148 @@
+{
+  "locale": {
+    "code": "th",
+    "label": "TH"
+  },
+  "meta": {
+    "title": "Jittipon Pannak — Resume",
+    "description": "เรซูเม่ของ จิตติภณ พานนาค นักศึกษาชั้นปีที่ 4 สาขาวิชานวัตกรรมดิจิทัลเทคโนโลยี มหาวิทยาลัยรังสิต"
+  },
+  "a11y": {
+    "languageSwitcher": "สลับภาษา",
+    "avatarAlt": "รูปภาพของ จิตติภณ พานนาค",
+    "projectFilterGroup": "กรองผลงานตามภาษาโปรแกรม",
+    "githubLinkLabel": "ดูซอร์สโค้ด {project} บน GitHub",
+    "switcherLabel": "สลับภาพตัวอย่าง {project}",
+    "lightboxDialog": "ดูภาพขนาดใหญ่",
+    "lightboxClose": "ปิดภาพตัวอย่าง"
+  },
+  "header": {
+    "name": "จิตติภณ พานนาค",
+    "title": "Jittipon Pannak",
+    "ageTemplate": "อายุ {age} ปี",
+    "sub": "วิทยาการคอมพิวเตอร์ · มหาวิทยาลัยรังสิต"
+  },
+  "section": {
+    "about": "เกี่ยวกับ",
+    "skills": "ทักษะ",
+    "projects": "ผลงาน",
+    "ai": "ทักษะด้าน AI",
+    "education": "การศึกษา"
+  },
+  "about": {
+    "p1": {
+      "prefix": "กระผม ",
+      "strong": "นาย จิตติภณ พานนาค",
+      "suffix": " นักศึกษาชั้นปีที่ 4 สาขาวิชานวัตกรรมดิจิทัลเทคโนโลยี คณะนวัตกรรมดิจิทัลเทคโนโลยี มหาวิทยาลัยรังสิต มีความสนใจในการพัฒนาซอฟต์แวร์ ทั้งด้านเว็บ แอปพลิเคชันมือถือ และ การพัฒนาเกม"
+    },
+    "p2": {
+      "prefix": "ในเวลาว่าง ผมมักศึกษาระบบและออกแบบแอปพลิเคชันที่ตนเองอยากใช้งานจริง โดยนำ AI เข้ามาช่วยพัฒนา ควบคู่กับการทดลองสร้าง Prototype เกมใน ",
+      "linkText": "Godot Engine",
+      "suffix": ""
+    },
+    "p3": "ผมยังคงศึกษาภาษาโปรแกรมมิ่งที่สนใจและฝึกใช้งานเครื่องมือ AI Agent ต่าง ๆ เช่น ChatGPT, Claude, Gemini และ GitHub Copilot โดยเน้นการพึ่งพา AI อย่างพอเหมาะ ถึงแม้การ Vibe Coding กำลังมาแรง แต่ความเข้าใจพื้นฐานและโค้ดด้วยตนเองยังคงสำคัญทั้งต่อคุณภาพงานและการควบคุมค่าใช้จ่ายของ Token (Token Efficiency)",
+    "p4": "ด้านภาษาอังกฤษ ผมสามารถสื่อสารและทำงานร่วมกับชาวต่างชาติได้อย่างมั่นใจ",
+    "closing": "ขอบคุณที่สละเวลาเข้ามาอ่านและพิจารณาครับ"
+  },
+  "stack": {
+    "manual": "เขียนโค้ดด้วยตนเอง",
+    "ai": "พัฒนาร่วมกับ AI",
+    "colLang": "ภาษา",
+    "colFw": "เฟรมเวิร์ก"
+  },
+  "contact": {
+    "phone": "โทร",
+    "email": "อีเมล"
+  },
+  "skill": {
+    "software": "ออกแบบและเขียนซอฟต์แวร์",
+    "mobile": "แอปพลิเคชันมือถือ",
+    "web": "พัฒนาเว็บด้วย JavaScript & TypeScript & Next.js",
+    "lineoa": "สร้างและจัดการ Line Official Account",
+    "iot": "เขียนโปรแกรมสำหรับอุปกรณ์ IoT ด้วย Arduino",
+    "blockchain": "พัฒนา Smart Contract บน Blockchain"
+  },
+  "filter": {
+    "all": "ทั้งหมด"
+  },
+  "projects": {
+    "vibepdf": {
+      "desc": "แอปพลิเคชันอรรถประโยชน์สำหรับ Android ที่ช่วยแปลงชุดรูปภาพเป็นไฟล์ PDF และไฟล์ ZIP ได้อย่างรวดเร็ว รองรับการรับไฟล์ที่แชร์มาจากแอปอื่นโดยตรง จัดเรียงลำดับหน้า พรีวิวเอกสาร และบันทึกลงในอุปกรณ์ทันที",
+      "images": {
+        "0": {
+          "alt": "หน้าจอหลักของแอป VibeQuickPDF (Standard Mode) บน Android",
+          "caption": "VibeQuickPDF — หน้าจอหลัก (Standard Mode)"
+        },
+        "1": {
+          "alt": "หน้าจอหลักของแอป VibeQuickPDF (Simple Mode) บน Android",
+          "caption": "VibeQuickPDF — หน้าจอหลัก (Simple Mode)"
+        }
+      }
+    },
+    "kaizervibe": {
+      "desc": "โปรแกรมตัดต่อวิดีโอแบบ Non-Linear (NLE) สำหรับเดสก์ท็อปที่เขียนด้วยภาษา Rust ใช้ UI ที่เร่งความเร็วด้วย GPU พร้อมระบบ Compositing ผ่าน wgpu, การจัดการไทม์ไลน์, เอฟเฟกต์, Color Grading, ซับไตเติล และปลั๊กอิน WASM (ส่วน KaizerVault กำลังอยู่ในแผนพัฒนา)",
+      "images": {
+        "main": {
+          "buttonLabel": "หน้าต่างหลัก",
+          "alt": "หน้าต่างโปรแกรมตัดต่อวิดีโอ KaizerVibe",
+          "caption": "KaizerVibe — หน้าต่างโปรแกรมตัดต่อวิดีโอบนเดสก์ท็อป"
+        },
+        "splash": {
+          "buttonLabel": "Splash",
+          "alt": "ภาพแบนเนอร์ KaizerVibe",
+          "caption": "KaizerVibe — Splash Artwork"
+        }
+      }
+    },
+    "docs4agent": {
+      "desc": "แอปเดสก์ท็อปและ Headless CLI แบบออฟไลน์ที่เขียนด้วย Rust และ GPUI สำหรับรวมไฟล์เอกสารและซอร์สโค้ดตามลำดับที่กำหนดให้เป็นไฟล์เดียวในรูปแบบ .docx, .md หรือ .xml รองรับการลากวางไฟล์หรือโฟลเดอร์ (เคารพ .gitignore) จัดเรียงลำดับไฟล์ บันทึกการตั้งค่าใน docmerge.json และสรุปจำนวนคำ/โทเค็น — พัฒนาขึ้นเพื่อส่งต่อบริบทโปรเจกต์ให้ LLM และ AI Agent",
+      "images": {
+        "main": {
+          "alt": "หน้าต่างหลักของโปรแกรม docs-4-agent",
+          "caption": "docs-4-agent — หน้าต่างแอปพลิเคชันรวมเอกสารสำหรับ AI Agent"
+        }
+      }
+    },
+    "colorlay": {
+      "desc": "โปรแกรมเดสก์ท็อปสำหรับสร้างฟุตเทจวิดีโอ Ken Burns จากชุดภาพนิ่ง พร้อมระบบปรับเลเยอร์โทนสี (Colorlay) เอฟเฟกต์แบบซ้อนชั้น ตารางพรีวิวเปรียบเทียบหลายโทนสี และคิวเรนเดอร์แบบเร่งความเร็วด้วย GPU — พัฒนาขึ้นเพื่อใช้งานจริงในบริษัทระหว่างการฝึกงาน",
+      "images": {
+        "main": {
+          "buttonLabel": "Studio UI",
+          "alt": "หน้าต่างหลักของโปรแกรม Colorlay Studio",
+          "caption": "Colorlay Studio — หน้าต่างสตูดิโอหลัก"
+        },
+        "diff": {
+          "buttonLabel": "Compare Matrix",
+          "alt": "ตารางเปรียบเทียบสี Colorlay Comparison Table",
+          "caption": "Colorlay Studio — ตารางเปรียบเทียบโทนสี (Compare 5)"
+        }
+      }
+    }
+  },
+  "ai": {
+    "subtitle": "ประยุกต์ใช้ AI Agent ร่วมกับการพัฒนาซอฟต์แวร์จริง",
+    "duration": "3 เดือน",
+    "vibe": "ใช้ร่วมพัฒนาโปรเจกต์ VibeQuickPDF",
+    "gemini": "ใช้ร่วมพัฒนาโปรเจกต์ KaizerVibe, Colorlay Studio และ docs-4-agent",
+    "claude": "ใช้ร่วมพัฒนาโปรเจกต์ KaizerVibe, และ docs-4-agent"
+  },
+  "edu": {
+    "primary": {
+      "stage": "ประถมศึกษา",
+      "school": "โรงเรียนธัญวิทย์"
+    },
+    "secondary": {
+      "stage": "มัธยมศึกษา",
+      "school": "โรงเรียนปทุมวิไล",
+      "detail": "โครงการห้องเรียนพิเศษ MEP & ICEP"
+    },
+    "bachelor": {
+      "stage": "ปริญญาตรี",
+      "school": "มหาวิทยาลัยรังสิต",
+      "detail": "สาขาวิชานวัตกรรมดิจิทัลเทคโนโลยี"
+    }
+  },
+  "footer": {
+    "copyright": "© 2026 Jittipon Pannak. All rights reserved."
+  }
+}
