@@ -4,10 +4,6 @@ export const AVATAR_PATH = 'assets/jittipon_rsu.jpg';
 export const GODOT_URL = 'https://godotengine.org/';
 
 export const CONTACT = {
-  phone: {
-    href: 'tel:0993095171',
-    display: '099-309-5171',
-  },
   email: {
     href: 'mailto:jittiponpannak@gmail.com',
     display: 'jittiponpannak@gmail.com',
