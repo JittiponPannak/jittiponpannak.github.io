@@ -1082,6 +1082,28 @@
     border-top: 1px solid var(--color-border);
 }
 
+.resume__footer-note {
+    max-width: var(--max-width);
+    margin: 0.45rem auto 0;
+    font-size: 0.7rem;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+    color: var(--color-muted);
+}
+
+.resume__footer-note a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--color-border);
+    text-underline-offset: 2px;
+    transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.resume__footer-note a:hover {
+    color: var(--color-accent);
+    text-decoration-color: var(--color-accent);
+}
+
 /* ── Responsive ── */
 @media (max-width: 540px) {
     .resume {

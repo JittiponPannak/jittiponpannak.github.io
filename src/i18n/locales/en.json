@@ -148,6 +148,14 @@
     }
   },
   "footer": {
-    "copyright": "© 2026 Jittipon Pannak. All rights reserved."
+    "copyright": "© 2026 Jittipon Pannak. All rights reserved.",
+    "trademark": "All product names, logos, and trademarks belong to their respective owners and are shown solely to indicate technologies used, without implying endorsement.",
+    "creditsLabel": "Logo attributions:",
+    "streamlineBy": "Next.js & Cloudflare Workers icons by",
+    "rustBy": "Rust logo by",
+    "godotBy": "Godot logo ©",
+    "solidityBy": "Solidity logo by",
+    "dockerVia": "Docker icon via",
+    "adjusted": "viewBox adjusted"
   }
 }

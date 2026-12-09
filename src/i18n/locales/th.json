@@ -148,6 +148,14 @@
     }
   },
   "footer": {
-    "copyright": "© 2026 Jittipon Pannak. All rights reserved."
+    "copyright": "© 2026 Jittipon Pannak. All rights reserved.",
+    "trademark": "ชื่อผลิตภัณฑ์ โลโก้ และเครื่องหมายการค้าทั้งหมดเป็นทรัพย์สินของเจ้าของที่เกี่ยวข้อง ใช้เพื่อแสดงเทคโนโลยีที่ใช้งานเท่านั้น โดยไม่สื่อถึงการรับรองอย่างเป็นทางการ",
+    "creditsLabel": "เครดิตโลโก้:",
+    "streamlineBy": "ไอคอน Next.js และ Cloudflare Workers โดย",
+    "rustBy": "โลโก้ Rust โดย",
+    "godotBy": "โลโก้ Godot ©",
+    "solidityBy": "โลโก้ Solidity โดย",
+    "dockerVia": "ไอคอน Docker จาก",
+    "adjusted": "ปรับ viewBox"
   }
 }

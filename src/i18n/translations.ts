@@ -88,6 +88,14 @@ export interface SiteTranslations {
   >;
   footer: {
     copyright: string;
+    trademark: string;
+    creditsLabel: string;
+    streamlineBy: string;
+    rustBy: string;
+    godotBy: string;
+    solidityBy: string;
+    dockerVia: string;
+    adjusted: string;
   };
 }
 
