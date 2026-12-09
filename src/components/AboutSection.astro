@@ -1,6 +1,7 @@
 ---
 import { CONTACT, GODOT_URL, TECH_STACKS } from '../data/profile';
 import { translations, type Locale } from '../i18n/translations';
+import { withBase } from '../utils/url';
 
 interface Props {
   lang: Locale;
@@ -29,36 +30,67 @@ const t = translations[lang];
               <span
                 class:list={[
                   'about-stack-card__dot',
-                  card.dotVariant === 'solid'
-                    ? 'about-stack-card__dot--solid'
-                    : 'about-stack-card__dot--ring',
+                  card.id === 'manual' ? 'about-stack-card__dot--solid' : 'about-stack-card__dot--ring',
                 ]}
                 aria-hidden="true"
               />
               <span class="about-stack-card__label">{t.stack[card.id]}</span>
             </div>
-            <div class="about-stack-card__cols">
-              <span>{t.stack.colLang}</span>
-              <span></span>
-              <span>{t.stack.colFw}</span>
-            </div>
-            <div class="about-stack-card__rows">
-              {card.rows.map((row) => (
-                <div class="about-stack-row">
-                  <div class="about-stack-row__group">
-                    {row.langs.map((item) => (
-                      <span class="stack-chip stack-chip--lang">{item}</span>
-                    ))}
-                  </div>
-                  <span class="about-stack-row__arrow" aria-hidden="true">→</span>
-                  <div class="about-stack-row__group">
-                    {row.frameworks.map((fw) => (
-                      <span class="stack-chip stack-chip--fw">{fw}</span>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
+
+            <table class="about-stack-table">
+              <caption class="sr-only">{t.stack[card.id]}</caption>
+              <tbody>
+                {
+                  [
+                    { label: t.stack.colLang, itemsKey: 'langs' as const, chipClass: 'stack-chip--lang' },
+                    { label: t.stack.colFw, itemsKey: 'frameworks' as const, chipClass: 'stack-chip--fw' },
+                  ].map((section) => (
+                    <>
+                      <tr class="about-stack-table__head-row">
+                        <th scope="colgroup" colspan={card.rows.length}>
+                          {section.label}
+                        </th>
+                      </tr>
+                      <tr class="about-stack-table__data-row">
+                        {card.rows.map((row) => {
+                          const items = row[section.itemsKey];
+                          const hasLogos = items.every((item) => Boolean(item.icon));
+                          return (
+                            <td class="about-stack-table__cell">
+                              <div
+                                class:list={[
+                                  'about-stack-table__chips',
+                                  hasLogos ? 'about-stack-table__chips--logos' : 'about-stack-table__chips--text',
+                                ]}
+                              >
+                                {items.map((item) =>
+                                  item.icon ? (
+                                    <img
+                                      class:list={[
+                                        'about-stack-table__logo',
+                                        item.iconFit === 'cover'
+                                          ? 'about-stack-table__logo--cover'
+                                          : 'about-stack-table__logo--contain',
+                                        items.length > 1 && 'about-stack-table__logo--multi',
+                                      ]}
+                                      src={withBase(item.icon)}
+                                      alt={item.name}
+                                      title={item.name}
+                                    />
+                                  ) : (
+                                    <span class:list={['stack-chip', section.chipClass]}>{item.name}</span>
+                                  )
+                                )}
+                              </div>
+                            </td>
+                          );
+                        })}
+                      </tr>
+                    </>
+                  ))
+                }
+              </tbody>
+            </table>
           </div>
         ))
       }

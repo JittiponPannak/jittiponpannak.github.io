@@ -1,4 +1,4 @@
-import type { AiModelId, EducationStageId, ProjectId, SkillId } from '../data/profile';
+import type { AiModelId, EducationStageId, ProjectId, SkillId, SkillMarqueeRowId } from '../data/profile';
 import en from './locales/en.json';
 import th from './locales/th.json';
 
@@ -72,6 +72,7 @@ export interface SiteTranslations {
     email: string;
   };
   skill: Record<SkillId, string>;
+  skillStack: Record<SkillMarqueeRowId, string>;
   filter: {
     all: string;
   };

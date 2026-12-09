@@ -1,6 +1,7 @@
 ---
-import { SKILLS } from '../data/profile';
+import { SKILL_MARQUEE_ROWS, SKILLS } from '../data/profile';
 import { translations, type Locale } from '../i18n/translations';
+import { withBase } from '../utils/url';
 
 interface Props {
   lang: Locale;
@@ -12,17 +13,72 @@ const t = translations[lang];
 
 <section class="resume__section">
   <h2 class="resume__section-title">{t.section.skills}</h2>
-  <ul class="resume__skills">
-    {
-      SKILLS.map((skill) => (
-        <li class="resume__skill-item">
-          <span class="resume__skill-dot" />
-          <div>
-            <strong>{skill.title}</strong>
-            <span>{t.skill[skill.id]}</span>
+  <div class="resume__skills-body">
+    <ul class="resume__skills">
+      {
+        SKILLS.map((skill) => (
+          <li class="resume__skill-item">
+            <span class="resume__skill-dot" />
+            <div>
+              <strong>{skill.title}</strong>
+              <span>{t.skill[skill.id]}</span>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="skills-marquee">
+      {
+        SKILL_MARQUEE_ROWS.map((row) => (
+          <div class="skills-marquee__row">
+            <span class="skills-marquee__label">{t.skillStack[row.id]}</span>
+            <div class="skills-marquee__viewport">
+              <div
+                class:list={[
+                  'skills-marquee__track',
+                  `skills-marquee__track--${row.id}`,
+                  { 'skills-marquee__track--reverse': row.reverse },
+                ]}
+              >
+                {[0, 1, 2, 3].map((copyIdx) => (
+                  <div class="skills-marquee__group" aria-hidden={copyIdx > 0 ? 'true' : undefined}>
+                    {row.items.map((item) => (
+                      <span class:list={['skills-chip', item.kind === 'wordmark' && 'skills-chip--wordmark']}>
+                        {item.kind === 'icon' ? (
+                          <>
+                            <span
+                              class:list={[
+                                'skills-chip__icon-wrap',
+                                item.iconFit === 'cover'
+                                  ? 'skills-chip__icon-wrap--cover'
+                                  : 'skills-chip__icon-wrap--contain',
+                              ]}
+                              aria-hidden="true"
+                            >
+                              <img class="skills-chip__icon" src={withBase(item.icon)} alt="" />
+                            </span>
+                            <span class="skills-chip__name">{item.name}</span>
+                          </>
+                        ) : (
+                          <img
+                            class:list={[
+                              'skills-chip__wordmark',
+                              item.logoSize === 'sm' ? 'skills-chip__wordmark--sm' : 'skills-chip__wordmark--md',
+                            ]}
+                            src={withBase(item.icon)}
+                            alt={copyIdx === 0 ? item.name : ''}
+                          />
+                        )}
+                      </span>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
-        </li>
-      ))
-    }
-  </ul>
+        ))
+      }
+    </div>
+  </div>
 </section>

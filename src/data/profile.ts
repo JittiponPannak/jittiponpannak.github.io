@@ -10,32 +10,50 @@ export const CONTACT = {
   },
 } as const;
 
+export interface TechStackItem {
+  name: string;
+  icon?: string;
+  iconFit?: 'cover' | 'contain';
+}
+
 export interface TechStackRow {
-  langs: string[];
-  frameworks: string[];
+  langs: TechStackItem[];
+  frameworks: TechStackItem[];
 }
 
 export interface TechStackCardData {
   id: 'manual' | 'ai';
-  dotVariant: 'solid' | 'ring';
   rows: TechStackRow[];
 }
 
 export const TECH_STACKS: TechStackCardData[] = [
   {
     id: 'manual',
-    dotVariant: 'solid',
     rows: [
-      { langs: ['TypeScript', 'JavaScript'], frameworks: ['Next.js'] },
-      { langs: ['Dart'], frameworks: ['Flutter'] },
+      {
+        langs: [
+          { name: 'TypeScript', icon: 'assets/ext/Typescript.svg', iconFit: 'cover' },
+          { name: 'JavaScript', icon: 'assets/ext/JavaScript.png', iconFit: 'cover' },
+        ],
+        frameworks: [{ name: 'Next.js', icon: 'assets/ext/Nextjs.svg', iconFit: 'contain' }],
+      },
+      {
+        langs: [{ name: 'Dart', icon: 'assets/ext/Dart.svg', iconFit: 'contain' }],
+        frameworks: [{ name: 'Flutter', icon: 'assets/ext/flutter.svg', iconFit: 'contain' }],
+      },
     ],
   },
   {
     id: 'ai',
-    dotVariant: 'ring',
     rows: [
-      { langs: ['Python'], frameworks: ['PySide6'] },
-      { langs: ['Rust'], frameworks: ['GPUI', 'gpui-kit'] },
+      {
+        langs: [{ name: 'Python', icon: 'assets/ext/python.svg', iconFit: 'contain' }],
+        frameworks: [{ name: 'PySide6' }],
+      },
+      {
+        langs: [{ name: 'Rust', icon: 'assets/ext/rust.svg', iconFit: 'contain' }],
+        frameworks: [{ name: 'GPUI' }, { name: 'gpui-kit' }],
+      },
     ],
   },
 ];
@@ -54,6 +72,59 @@ export const SKILLS: SkillEntry[] = [
   { id: 'lineoa', title: 'Line OA' },
   { id: 'iot', title: 'IoT / Arduino' },
   { id: 'blockchain', title: 'Blockchain / Solidity' },
+];
+
+export type SkillMarqueeRowId = 'languages' | 'frameworks' | 'platforms';
+
+export interface SkillMarqueeItem {
+  name: string;
+  icon: string;
+  kind: 'icon' | 'wordmark';
+  iconFit?: 'cover' | 'contain';
+  logoSize?: 'sm' | 'md';
+}
+
+export interface SkillMarqueeRow {
+  id: SkillMarqueeRowId;
+  reverse?: boolean;
+  items: SkillMarqueeItem[];
+}
+
+export const SKILL_MARQUEE_ROWS: SkillMarqueeRow[] = [
+  {
+    id: 'languages',
+    items: [
+      { name: 'TypeScript', icon: 'assets/ext/Typescript.svg', kind: 'icon', iconFit: 'cover' },
+      { name: 'JavaScript', icon: 'assets/ext/JavaScript.png', kind: 'icon', iconFit: 'cover' },
+      { name: 'Dart', icon: 'assets/ext/Dart.svg', kind: 'icon', iconFit: 'contain' },
+      { name: 'Python', icon: 'assets/ext/python.svg', kind: 'icon', iconFit: 'contain' },
+      { name: 'Rust', icon: 'assets/ext/rust.svg', kind: 'icon', iconFit: 'contain' },
+      { name: 'Solidity', icon: 'assets/ext/solidity.svg', kind: 'icon', iconFit: 'contain' },
+    ],
+  },
+  {
+    id: 'frameworks',
+    reverse: true,
+    items: [
+      { name: 'Astro', icon: 'assets/ext/astrojs.png', kind: 'icon', iconFit: 'contain' },
+      { name: 'Flutter', icon: 'assets/ext/flutter.svg', kind: 'icon', iconFit: 'contain' },
+      { name: 'NumPy', icon: 'assets/ext/NumPy.svg', kind: 'wordmark', logoSize: 'md' },
+      { name: 'Pandas', icon: 'assets/ext/Pandas.svg', kind: 'wordmark', logoSize: 'md' },
+    ],
+  },
+  {
+    id: 'platforms',
+    items: [
+      { name: 'Next.js', icon: 'assets/ext/Nextjs.svg', kind: 'wordmark', logoSize: 'sm' },
+      { name: 'Node.js', icon: 'assets/ext/nodejs.svg', kind: 'icon', iconFit: 'contain' },
+      { name: 'Cloudflare Workers', icon: 'assets/ext/Cloudflare-Workers.svg', kind: 'wordmark', logoSize: 'md' },
+      { name: 'Vercel', icon: 'assets/ext/Vercel.svg', kind: 'wordmark', logoSize: 'sm' },
+      { name: 'Docker', icon: 'assets/ext/docker.svg', kind: 'icon', iconFit: 'contain' },
+      { name: 'n8n', icon: 'assets/ext/n8n.svg', kind: 'wordmark', logoSize: 'md' },
+      { name: 'Keystatic', icon: 'assets/ext/keystatic.png', kind: 'icon', iconFit: 'contain' },
+      { name: 'Godot', icon: 'assets/ext/Godot.png', kind: 'wordmark', logoSize: 'md' },
+    ],
+  },
 ];
 
 export type ProjectFilterId = 'all' | 'dart' | 'rust' | 'python';

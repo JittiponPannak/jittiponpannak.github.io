@@ -62,6 +62,11 @@
     "iot": "เขียนโปรแกรมสำหรับอุปกรณ์ IoT ด้วย Arduino",
     "blockchain": "พัฒนา Smart Contract บน Blockchain"
   },
+  "skillStack": {
+    "languages": "ภาษา",
+    "frameworks": "เฟรมเวิร์ก",
+    "platforms": "แพลตฟอร์ม"
+  },
   "filter": {
     "all": "ทั้งหมด"
   },
